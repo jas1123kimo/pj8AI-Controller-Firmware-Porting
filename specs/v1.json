@@ -1,0 +1,7 @@
+{
+  "name": "SIM-CTRL-V1",
+  "registers": {"dma_length": 16, "dma_control": 20},
+  "dma": {"length_unit": "bytes", "start_mask": 1},
+  "ecc": {"engine": "software"},
+  "irq": {"ack": "read-to-clear"}
+}
