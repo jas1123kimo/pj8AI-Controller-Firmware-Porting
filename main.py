@@ -98,7 +98,7 @@ def main():
     parser.add_argument("--old", type=Path, default=ROOT / "specs/v1.json")
     parser.add_argument("--new", type=Path, default=ROOT / "specs/v2.json")
     parser.add_argument("--out", type=Path, default=ROOT / "output")
-    parser.add_argument("--model", help="optional locally installed Ollama model")
+    parser.add_argument("--model", help="OpenAI model for manual review notes (requires OPENAI_API_KEY)")
     parser.add_argument("--strict", action="store_true", help="exit 2 if human review remains")
     args = parser.parse_args()
     try:

@@ -36,11 +36,17 @@ python3 -m unittest discover -s tests -v
 ```sh
 python3 main.py --old specs/v1.json --new specs/v2.json --out output
 python3 main.py --strict
-python3 main.py --model qwen3
 ```
 
 `--old` 應描述現有 C++ 韌體。影響分析會找出已知符號的定義與使用行，規則只在舊版程式片段能唯一定位時修改。新增、刪除或變更的額外欄位會出現在人工待辦。已建模欄位若使用模擬器不支援的值，會直接報錯。
 
 一般模式完成分析時回傳 0，非預期的行為回歸或執行錯誤回傳 1。`--strict` 適合當驗收關卡，仍有人工待辦時回傳 2。
 
-已安裝 Ollama 且本機有指定模型時，可用 `--model` 為人工待辦產生審查建議。模型只收到待辦差異與合成的舊版 C++，建議寫入報告；patch 與驗證結果由規則及測試決定。自動測試以模擬回應驗證模型輸出的欄位。
+設定環境變數 `OPENAI_API_KEY` 後，可用 OpenAI 為人工待辦產生審查建議：
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 main.py --model gpt-4.1-mini
+```
+
+`advisor.py` 把待辦差異與舊版 `firmware/controller.cpp` 送到 OpenAI Responses API。模型針對每個待辦欄位回傳一項建議，Python 核對欄位後寫入報告。Patch 與模擬驗證仍由原有流程產生。省略 `--model` 即可離線執行。

@@ -1,10 +1,10 @@
-import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from advisor import advise
@@ -96,8 +96,8 @@ class PortingTests(unittest.TestCase):
 
     def test_model_advice_must_reference_pending_fields(self):
         for key in ("irq.ack", "made.up"):
-            response = {"response": json.dumps({key: "Check the IRQ mask."})}
-            with self.subTest(key=key), patch("advisor.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
+            response = SimpleNamespace(output_text=json.dumps({key: "Check the IRQ mask."}))
+            with self.subTest(key=key), patch("advisor.create_response", return_value=response):
                 if key == "irq.ack":
                     self.assertIn(key, advise("test", [{"field": key}], ""))
                 else:
